@@ -1,0 +1,41 @@
+# Ignore files that should not be committed to Git
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE specific files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# Kestra local storage (if any)
+/app/storage/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Build artifacts
+target/
+dist/
+build/
+
+# Local configuration
+*.local.json
+settings.local.json

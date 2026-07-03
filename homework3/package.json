@@ -1,0 +1,19 @@
+{
+  "name": "llm-zoomcamp-3",
+  "version": "1.0.0",
+  "description": "LLM Zoomcamp Module 3 - AI Orchestration with Kestra - Homework Solutions",
+  "author": "Claude Code Assistant",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DataTalksClub/llm-zoomcamp"
+  },
+  "keywords": [
+    "llm",
+    "zoomcamp",
+    "kestra",
+    "orchestration",
+    "ai",
+    "homework"
+  ]
+}

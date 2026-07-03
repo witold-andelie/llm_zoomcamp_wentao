@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  kestra:
+    image: kestra/kestra:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - kestra_data:/app/storage
+    environment:
+      - KESTRA_CONFIGURATION=file:///app/application.yml
+    restart: unless-stopped
+
+volumes:
+  kestra_data:

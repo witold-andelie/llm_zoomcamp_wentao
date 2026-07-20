@@ -59,7 +59,7 @@ https://courses.datatalks.club/llm-zoomcamp-2026/homework/dlt
 ## How to reproduce
 
 ```bash
-cd homework-dlt
+cd dlt
 uv sync   # or: uv pip install -r requirements if needed
 
 # 1) Put keys in .env (see .env.example)

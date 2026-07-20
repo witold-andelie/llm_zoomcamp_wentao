@@ -1,0 +1,621 @@
+[
+  {
+    "span_name": "chat deepseek-chat",
+    "trace_id": "019f80e5d4617f6ad1b57c069f09b8f4",
+    "span_id": "ec2e0b8dea99e41f",
+    "parent_span_id": "7f8198a3de06b6fa",
+    "start_time": 1784573973603254700,
+    "end_time": 1784573974939583700,
+    "otel_scope_name": "pydantic-ai",
+    "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "openai",
+      "gen_ai.system": "openai",
+      "gen_ai.request.model": "deepseek-chat",
+      "server.address": "api.deepseek.com",
+      "gen_ai.agent.name": "faq_agent",
+      "gen_ai.agent.call.id": "019f80e5-d45e-7616-ac17-fc82ba17e23d",
+      "gen_ai.conversation.id": "019f80e5-d45e-7616-ac17-fc812419d462",
+      "model_request_parameters": {
+        "function_tools": [
+          {
+            "name": "search",
+            "parameters_json_schema": {
+              "additionalProperties": false,
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object"
+            },
+            "description": "Search the FAQ database for entries matching the given query.",
+            "outer_typed_dict_key": null,
+            "strict": true,
+            "sequential": false,
+            "kind": "function",
+            "metadata": null,
+            "timeout": null,
+            "defer_loading": false,
+            "unless_native": null,
+            "with_native": null,
+            "tool_kind": null,
+            "return_schema": null,
+            "include_return_schema": null,
+            "capability_id": null
+          }
+        ],
+        "native_tools": [],
+        "output_mode": "text",
+        "output_object": null,
+        "output_tools": [],
+        "prompted_output_template": null,
+        "allow_text_output": true,
+        "allow_image_output": false,
+        "instruction_parts": [
+          {
+            "content": "You're a course teaching assistant.\nYou're given a question from a course student and your task is to answer it.\n\nIf you want to look up information, use the search function. \nUse as many keywords from the user question as possible when making first requests.\n\nMake multiple searches. First perform search, analyze the results \nand then perform more searches. \n\nThe question has to be about the course or its logistics, offtopic questions \nshouldn't be answered. If the search returns nothing, it's likely an off-topic question.\nIf you can't answer the question using FAQ, don't do it yourself. Only use the \nfacts from the FAQ database.\n\nAt the end, ask if there are other areas that the user wants to explore.",
+            "dynamic": false,
+            "part_kind": "instruction"
+          }
+        ],
+        "thinking": null
+      },
+      "gen_ai.tool.definitions": [
+        {
+          "type": "function",
+          "name": "search",
+          "description": "Search the FAQ database for entries matching the given query.",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "logfire.span_type": "span",
+      "logfire.msg": "chat deepseek-chat",
+      "gen_ai.input.messages": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "text",
+              "content": "How do I run Ollama locally?"
+            }
+          ]
+        }
+      ],
+      "gen_ai.output.messages": [
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text",
+              "content": "Let me search for information about running Ollama locally."
+            },
+            {
+              "type": "tool_call",
+              "id": "call_00_f0N6KzJQ9hg2IaQx2jL34847",
+              "name": "search",
+              "arguments": "{\"query\": \"run Ollama locally\"}"
+            }
+          ],
+          "finish_reason": "tool_call"
+        }
+      ],
+      "gen_ai.system_instructions": [
+        {
+          "type": "text",
+          "content": "You're a course teaching assistant.\nYou're given a question from a course student and your task is to answer it.\n\nIf you want to look up information, use the search function. \nUse as many keywords from the user question as possible when making first requests.\n\nMake multiple searches. First perform search, analyze the results \nand then perform more searches. \n\nThe question has to be about the course or its logistics, offtopic questions \nshouldn't be answered. If the search returns nothing, it's likely an off-topic question.\nIf you can't answer the question using FAQ, don't do it yourself. Only use the \nfacts from the FAQ database.\n\nAt the end, ask if there are other areas that the user wants to explore."
+        }
+      ],
+      "logfire.json_schema": {
+        "type": "object",
+        "properties": {
+          "gen_ai.input.messages": {
+            "type": "array"
+          },
+          "gen_ai.output.messages": {
+            "type": "array"
+          },
+          "gen_ai.system_instructions": {
+            "type": "array"
+          },
+          "model_request_parameters": {
+            "type": "object"
+          }
+        }
+      },
+      "gen_ai.usage.input_tokens": 442,
+      "gen_ai.usage.output_tokens": 56,
+      "gen_ai.usage.cache_read.input_tokens": 384,
+      "gen_ai.usage.details.prompt_cache_hit_tokens": 384,
+      "gen_ai.usage.details.prompt_cache_miss_tokens": 58,
+      "gen_ai.usage.details.cache_read_tokens": 384,
+      "gen_ai.response.model": "deepseek-v4-flash",
+      "operation.cost": 2.48752e-05,
+      "gen_ai.response.id": "48d3dba3-ad54-47f2-a342-a8bd3a11e2e4",
+      "gen_ai.response.finish_reasons": [
+        "tool_call"
+      ]
+    },
+    "gen_ai.usage.input_tokens": 442,
+    "gen_ai.usage.output_tokens": 56,
+    "message": "chat deepseek-chat"
+  },
+  {
+    "span_name": "execute_tool search",
+    "trace_id": "019f80e5d4617f6ad1b57c069f09b8f4",
+    "span_id": "dc86b1ac91c8c726",
+    "parent_span_id": "7f8198a3de06b6fa",
+    "start_time": 1784573974940739500,
+    "end_time": 1784573974946237800,
+    "otel_scope_name": "pydantic-ai",
+    "attributes": {
+      "gen_ai.operation.name": "execute_tool",
+      "gen_ai.tool.name": "search",
+      "gen_ai.tool.call.id": "call_00_f0N6KzJQ9hg2IaQx2jL34847",
+      "gen_ai.tool.call.arguments": {
+        "query": "run Ollama locally"
+      },
+      "gen_ai.agent.name": "faq_agent",
+      "gen_ai.agent.call.id": "019f80e5-d45e-7616-ac17-fc82ba17e23d",
+      "gen_ai.conversation.id": "019f80e5-d45e-7616-ac17-fc812419d462",
+      "logfire.msg": "running tool: search",
+      "logfire.json_schema": {
+        "type": "object",
+        "properties": {
+          "gen_ai.tool.call.arguments": {
+            "type": "object"
+          },
+          "gen_ai.tool.call.result": {
+            "type": "object"
+          },
+          "gen_ai.tool.name": {},
+          "gen_ai.tool.call.id": {}
+        }
+      },
+      "logfire.span_type": "span",
+      "gen_ai.tool.call.result": [
+        {
+          "id": "1d0b969028",
+          "course": "llm-zoomcamp",
+          "section": "Module 1: RAG",
+          "question": "Ollama: How to install Ollama?",
+          "answer": "First, install Ollama by visiting [https://ollama.com/download](https://ollama.com/download) and choosing your operating system:\n\n- **macOS**: Download the `.pkg` and install it.\n- **Windows**: Download the `.msi` and install it.\n- **Linux**: Run the following command in the terminal:\n\n  ```bash\n  curl -fsSL https://ollama.com/install.sh | sh\n  ```\n\nOnce installed, open a terminal and type:\n\n```bash\nollama run llama3\n```\n\nThis command will:\n\n- Download the LLaMA 3 model (~4GB).\n- Start the model locally.\n- Open a chat-like interface where you can type questions.\n\nTo test the Ollama local server, run the following command:\n\n```bash\ncurl http://localhost:11434\n```\n\nYou should receive a response similar to:\n\n```json\n{\"models\": [...]}  \n```\n\nThen, install the Python client with:\n\n```bash\npip install ollama\n```\n\nHere is a minimal Python example:\n\n```python\nimport ollama\n\nresponse = ollama.chat(\n    model='llama3',\n    messages=[{\"role\": \"user\", \"content\": your_prompt}]\n)\n\nprint(response['message']['content'])\n```"
+        },
+        {
+          "id": "aa310de435",
+          "course": "llm-zoomcamp",
+          "section": "Module 1: RAG",
+          "question": "Can I run the course locally instead of Codespaces?",
+          "answer": "Yes. Codespaces is just the easiest way for everyone to start with the same environment.\n\nYou can run the course locally if you are comfortable setting up Python, `uv`, Jupyter, Docker, and any other tools needed for the module.\n\nIf you run locally, make sure you document your setup and keep your environment reproducible."
+        },
+        {
+          "id": "c6fc2d4d11",
+          "course": "llm-zoomcamp",
+          "section": "Module 1: RAG",
+          "question": "Connection refused error when prompting Ollama RAG",
+          "answer": "If you encounter this error while doing the homework, you can resolve it by restarting the Ollama server using the following command:\n\n```bash\n!nohup ollama serve > nohup.out 2>&1 &\n```\n\nMake sure to rerun the cell containing `ollama serve` if you stop and restart the notebook cell."
+        },
+        {
+          "id": "f442efe5b4",
+          "course": "llm-zoomcamp",
+          "section": "Module 3: Orchestration",
+          "question": "Which AI providers does Kestra support besides Gemini? Can I use Groq, Ollama, or a local model?",
+          "answer": "Kestra's AI plugin is provider-agnostic: it supports OpenAI, Gemini, Anthropic, xAI, Grok, and any OpenAI-compatible provider, including local models served through Ollama or LM Studio. You swap the provider block in a flow without changing anything else. See the [full list of supported providers](https://kestra.io/plugins/plugin-ai/provider).\n\nThe course uses Gemini because it has a generous free tier, but you are free to use any provider. The [awesome-llms list](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/awesome-llms.md) in the course repo tracks free and free-tier options; Groq is a popular choice because it is OpenAI-compatible and works with both the chat completions and responses APIs.\n\nThere are two ways to use AI in Kestra:\n\n- The **AI plugin** (`io.kestra.plugin.ai`) is the generic one. It is the most flexible for switching providers, though new vendor-specific API features take a bit longer to land here.\n- The **provider-specific plugins** (e.g. `plugin-gemini`, `plugin-openai`) expose features unique to that vendor, such as Gemini video generation, before they reach the generic AI plugin.\n\nFor OpenAI-compatible providers that don't have their own plugin (DeepSeek, Groq, xAI), point the OpenAI plugin at the provider's base URL instead of the default endpoint."
+        },
+        {
+          "id": "193612db63",
+          "course": "llm-zoomcamp",
+          "section": "Module 3: Orchestration",
+          "question": "Why do we need orchestration / Kestra \u2014 can't I just run the code in a notebook?",
+          "answer": "Notebooks are great for learning and experimenting, but real AI workflows need more than a script that runs once: scheduling, retries, monitoring, secret management, and reliably chaining tasks together. That's what an orchestrator like Kestra provides.\n\nIn this module Kestra is also the vehicle for the AI techniques the course is teaching: AI Copilot to generate flows from natural language, RAG to ground responses in real data, and AI agents that decide which tools to call. The goal is to see how AI fits into production-style workflows, not just notebook cells.\n\nKestra's AI plugins also work with any major provider (OpenAI, Gemini, Anthropic, and more), so you can swap providers in a flow without changing anything else. See the [module intro](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/03-orchestration/lessons/01-intro.md) for the full motivation."
+        }
+      ]
+    },
+    "gen_ai.usage.input_tokens": null,
+    "gen_ai.usage.output_tokens": null,
+    "message": "running tool: search"
+  },
+  {
+    "span_name": "chat deepseek-chat",
+    "trace_id": "019f80e5d4617f6ad1b57c069f09b8f4",
+    "span_id": "475189796eac88ef",
+    "parent_span_id": "7f8198a3de06b6fa",
+    "start_time": 1784573974949324500,
+    "end_time": 1784573978162563700,
+    "otel_scope_name": "pydantic-ai",
+    "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "openai",
+      "gen_ai.system": "openai",
+      "gen_ai.request.model": "deepseek-chat",
+      "server.address": "api.deepseek.com",
+      "gen_ai.agent.name": "faq_agent",
+      "gen_ai.agent.call.id": "019f80e5-d45e-7616-ac17-fc82ba17e23d",
+      "gen_ai.conversation.id": "019f80e5-d45e-7616-ac17-fc812419d462",
+      "model_request_parameters": {
+        "function_tools": [
+          {
+            "name": "search",
+            "parameters_json_schema": {
+              "additionalProperties": false,
+              "properties": {
+                "query": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query"
+              ],
+              "type": "object"
+            },
+            "description": "Search the FAQ database for entries matching the given query.",
+            "outer_typed_dict_key": null,
+            "strict": true,
+            "sequential": false,
+            "kind": "function",
+            "metadata": null,
+            "timeout": null,
+            "defer_loading": false,
+            "unless_native": null,
+            "with_native": null,
+            "tool_kind": null,
+            "return_schema": null,
+            "include_return_schema": null,
+            "capability_id": null
+          }
+        ],
+        "native_tools": [],
+        "output_mode": "text",
+        "output_object": null,
+        "output_tools": [],
+        "prompted_output_template": null,
+        "allow_text_output": true,
+        "allow_image_output": false,
+        "instruction_parts": [
+          {
+            "content": "You're a course teaching assistant.\nYou're given a question from a course student and your task is to answer it.\n\nIf you want to look up information, use the search function. \nUse as many keywords from the user question as possible when making first requests.\n\nMake multiple searches. First perform search, analyze the results \nand then perform more searches. \n\nThe question has to be about the course or its logistics, offtopic questions \nshouldn't be answered. If the search returns nothing, it's likely an off-topic question.\nIf you can't answer the question using FAQ, don't do it yourself. Only use the \nfacts from the FAQ database.\n\nAt the end, ask if there are other areas that the user wants to explore.",
+            "dynamic": false,
+            "part_kind": "instruction"
+          }
+        ],
+        "thinking": null
+      },
+      "gen_ai.tool.definitions": [
+        {
+          "type": "function",
+          "name": "search",
+          "description": "Search the FAQ database for entries matching the given query.",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "query": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "query"
+            ],
+            "type": "object"
+          }
+        }
+      ],
+      "logfire.span_type": "span",
+      "logfire.msg": "chat deepseek-chat",
+      "gen_ai.input.messages": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "text",
+              "content": "How do I run Ollama locally?"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text",
+              "content": "Let me search for information about running Ollama locally."
+            },
+            {
+              "type": "tool_call",
+              "id": "call_00_f0N6KzJQ9hg2IaQx2jL34847",
+              "name": "search",
+              "arguments": "{\"query\": \"run Ollama locally\"}"
+            }
+          ],
+          "finish_reason": "tool_call"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "tool_call_response",
+              "id": "call_00_f0N6KzJQ9hg2IaQx2jL34847",
+              "name": "search",
+              "result": [
+                {
+                  "id": "1d0b969028",
+                  "course": "llm-zoomcamp",
+                  "section": "Module 1: RAG",
+                  "question": "Ollama: How to install Ollama?",
+                  "answer": "First, install Ollama by visiting [https://ollama.com/download](https://ollama.com/download) and choosing your operating system:\n\n- **macOS**: Download the `.pkg` and install it.\n- **Windows**: Download the `.msi` and install it.\n- **Linux**: Run the following command in the terminal:\n\n  ```bash\n  curl -fsSL https://ollama.com/install.sh | sh\n  ```\n\nOnce installed, open a terminal and type:\n\n```bash\nollama run llama3\n```\n\nThis command will:\n\n- Download the LLaMA 3 model (~4GB).\n- Start the model locally.\n- Open a chat-like interface where you can type questions.\n\nTo test the Ollama local server, run the following command:\n\n```bash\ncurl http://localhost:11434\n```\n\nYou should receive a response similar to:\n\n```json\n{\"models\": [...]}  \n```\n\nThen, install the Python client with:\n\n```bash\npip install ollama\n```\n\nHere is a minimal Python example:\n\n```python\nimport ollama\n\nresponse = ollama.chat(\n    model='llama3',\n    messages=[{\"role\": \"user\", \"content\": your_prompt}]\n)\n\nprint(response['message']['content'])\n```"
+                },
+                {
+                  "id": "aa310de435",
+                  "course": "llm-zoomcamp",
+                  "section": "Module 1: RAG",
+                  "question": "Can I run the course locally instead of Codespaces?",
+                  "answer": "Yes. Codespaces is just the easiest way for everyone to start with the same environment.\n\nYou can run the course locally if you are comfortable setting up Python, `uv`, Jupyter, Docker, and any other tools needed for the module.\n\nIf you run locally, make sure you document your setup and keep your environment reproducible."
+                },
+                {
+                  "id": "c6fc2d4d11",
+                  "course": "llm-zoomcamp",
+                  "section": "Module 1: RAG",
+                  "question": "Connection refused error when prompting Ollama RAG",
+                  "answer": "If you encounter this error while doing the homework, you can resolve it by restarting the Ollama server using the following command:\n\n```bash\n!nohup ollama serve > nohup.out 2>&1 &\n```\n\nMake sure to rerun the cell containing `ollama serve` if you stop and restart the notebook cell."
+                },
+                {
+                  "id": "f442efe5b4",
+                  "course": "llm-zoomcamp",
+                  "section": "Module 3: Orchestration",
+                  "question": "Which AI providers does Kestra support besides Gemini? Can I use Groq, Ollama, or a local model?",
+                  "answer": "Kestra's AI plugin is provider-agnostic: it supports OpenAI, Gemini, Anthropic, xAI, Grok, and any OpenAI-compatible provider, including local models served through Ollama or LM Studio. You swap the provider block in a flow without changing anything else. See the [full list of supported providers](https://kestra.io/plugins/plugin-ai/provider).\n\nThe course uses Gemini because it has a generous free tier, but you are free to use any provider. The [awesome-llms list](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/awesome-llms.md) in the course repo tracks free and free-tier options; Groq is a popular choice because it is OpenAI-compatible and works with both the chat completions and responses APIs.\n\nThere are two ways to use AI in Kestra:\n\n- The **AI plugin** (`io.kestra.plugin.ai`) is the generic one. It is the most flexible for switching providers, though new vendor-specific API features take a bit longer to land here.\n- The **provider-specific plugins** (e.g. `plugin-gemini`, `plugin-openai`) expose features unique to that vendor, such as Gemini video generation, before they reach the generic AI plugin.\n\nFor OpenAI-compatible providers that don't have their own plugin (DeepSeek, Groq, xAI), point the OpenAI plugin at the provider's base URL instead of the default endpoint."
+                },
+                {
+                  "id": "193612db63",
+                  "course": "llm-zoomcamp",
+                  "section": "Module 3: Orchestration",
+                  "question": "Why do we need orchestration / Kestra \u2014 can't I just run the code in a notebook?",
+                  "answer": "Notebooks are great for learning and experimenting, but real AI workflows need more than a script that runs once: scheduling, retries, monitoring, secret management, and reliably chaining tasks together. That's what an orchestrator like Kestra provides.\n\nIn this module Kestra is also the vehicle for the AI techniques the course is teaching: AI Copilot to generate flows from natural language, RAG to ground responses in real data, and AI agents that decide which tools to call. The goal is to see how AI fits into production-style workflows, not just notebook cells.\n\nKestra's AI plugins also work with any major provider (OpenAI, Gemini, Anthropic, and more), so you can swap providers in a flow without changing anything else. See the [module intro](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/03-orchestration/lessons/01-intro.md) for the full motivation."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "gen_ai.output.messages": [
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text",
+              "content": "Here's how you can run Ollama locally, based on the course FAQ:\n\n## Installing Ollama\n\n1. **Download Ollama** from [https://ollama.com/download](https://ollama.com/download) for your operating system:\n   - **macOS**: Download the `.pkg` and install it.\n   - **Windows**: Download the `.msi` and install it.\n   - **Linux**: Run this command in the terminal:\n     ```bash\n     curl -fsSL https://ollama.com/install.sh | sh\n     ```\n\n2. **Run a model** \u2014 open a terminal and type:\n   ```bash\n   ollama run llama3\n   ```\n   This will download the LLaMA 3 model (~4GB) and start it locally, giving you a chat-like interface.\n\n3. **Test the local server** \u2014 verify it's running:\n   ```bash\n   curl http://localhost:11434\n   ```\n   You should get a JSON response like `{\"models\": [...]}`.\n\n4. **Install the Python client**:\n   ```bash\n   pip install ollama\n   ```\n\n5. **Minimal Python example**:\n   ```python\n   import ollama\n\n   response = ollama.chat(\n       model='llama3',\n       messages=[{\"role\": \"user\", \"content\": your_prompt}]\n   )\n\n   print(response['message']['content'])\n   ```\n\n## Troubleshooting\n\nIf you get a \"Connection refused\" error when using Ollama with a notebook, restart the Ollama server:\n\n```bash\n!nohup ollama serve > nohup.out 2>&1 &\n```\n\nMake sure to rerun the `ollama serve` cell if you stop and restart your notebook.\n\nIs there anything else you'd like to know about running Ollama or the course content?"
+            }
+          ],
+          "finish_reason": "stop"
+        }
+      ],
+      "gen_ai.system_instructions": [
+        {
+          "type": "text",
+          "content": "You're a course teaching assistant.\nYou're given a question from a course student and your task is to answer it.\n\nIf you want to look up information, use the search function. \nUse as many keywords from the user question as possible when making first requests.\n\nMake multiple searches. First perform search, analyze the results \nand then perform more searches. \n\nThe question has to be about the course or its logistics, offtopic questions \nshouldn't be answered. If the search returns nothing, it's likely an off-topic question.\nIf you can't answer the question using FAQ, don't do it yourself. Only use the \nfacts from the FAQ database.\n\nAt the end, ask if there are other areas that the user wants to explore."
+        }
+      ],
+      "logfire.json_schema": {
+        "type": "object",
+        "properties": {
+          "gen_ai.input.messages": {
+            "type": "array"
+          },
+          "gen_ai.output.messages": {
+            "type": "array"
+          },
+          "gen_ai.system_instructions": {
+            "type": "array"
+          },
+          "model_request_parameters": {
+            "type": "object"
+          }
+        }
+      },
+      "gen_ai.usage.input_tokens": 1708,
+      "gen_ai.usage.output_tokens": 381,
+      "gen_ai.usage.cache_read.input_tokens": 1664,
+      "gen_ai.usage.details.prompt_cache_hit_tokens": 1664,
+      "gen_ai.usage.details.prompt_cache_miss_tokens": 44,
+      "gen_ai.usage.details.cache_read_tokens": 1664,
+      "gen_ai.response.model": "deepseek-v4-flash",
+      "operation.cost": 0.0001174992,
+      "gen_ai.response.id": "47bc85a6-1218-41ba-91c0-69eeeeebd6a0",
+      "gen_ai.response.finish_reasons": [
+        "stop"
+      ]
+    },
+    "gen_ai.usage.input_tokens": 1708,
+    "gen_ai.usage.output_tokens": 381,
+    "message": "chat deepseek-chat"
+  },
+  {
+    "span_name": "invoke_agent faq_agent",
+    "trace_id": "019f80e5d4617f6ad1b57c069f09b8f4",
+    "span_id": "7f8198a3de06b6fa",
+    "parent_span_id": null,
+    "start_time": 1784573973601891900,
+    "end_time": 1784573978163841000,
+    "otel_scope_name": "pydantic-ai",
+    "attributes": {
+      "model_name": "deepseek-chat",
+      "agent_name": "faq_agent",
+      "gen_ai.agent.name": "faq_agent",
+      "gen_ai.agent.call.id": "019f80e5-d45e-7616-ac17-fc82ba17e23d",
+      "gen_ai.conversation.id": "019f80e5-d45e-7616-ac17-fc812419d462",
+      "gen_ai.operation.name": "invoke_agent",
+      "logfire.msg": "faq_agent run",
+      "logfire.span_type": "span",
+      "final_result": "Here's how you can run Ollama locally, based on the course FAQ:\n\n## Installing Ollama\n\n1. **Download Ollama** from [https://ollama.com/download](https://ollama.com/download) for your operating system:\n   - **macOS**: Download the `.pkg` and install it.\n   - **Windows**: Download the `.msi` and install it.\n   - **Linux**: Run this command in the terminal:\n     ```bash\n     curl -fsSL https://ollama.com/install.sh | sh\n     ```\n\n2. **Run a model** \u2014 open a terminal and type:\n   ```bash\n   ollama run llama3\n   ```\n   This will download the LLaMA 3 model (~4GB) and start it locally, giving you a chat-like interface.\n\n3. **Test the local server** \u2014 verify it's running:\n   ```bash\n   curl http://localhost:11434\n   ```\n   You should get a JSON response like `{\"models\": [...]}`.\n\n4. **Install the Python client**:\n   ```bash\n   pip install ollama\n   ```\n\n5. **Minimal Python example**:\n   ```python\n   import ollama\n\n   response = ollama.chat(\n       model='llama3',\n       messages=[{\"role\": \"user\", \"content\": your_prompt}]\n   )\n\n   print(response['message']['content'])\n   ```\n\n## Troubleshooting\n\nIf you get a \"Connection refused\" error when using Ollama with a notebook, restart the Ollama server:\n\n```bash\n!nohup ollama serve > nohup.out 2>&1 &\n```\n\nMake sure to rerun the `ollama serve` cell if you stop and restart your notebook.\n\nIs there anything else you'd like to know about running Ollama or the course content?",
+      "gen_ai.aggregated_usage.input_tokens": 2150,
+      "gen_ai.aggregated_usage.output_tokens": 437,
+      "gen_ai.aggregated_usage.cache_read.input_tokens": 2048,
+      "gen_ai.aggregated_usage.details.prompt_cache_hit_tokens": 2048,
+      "gen_ai.aggregated_usage.details.prompt_cache_miss_tokens": 102,
+      "gen_ai.aggregated_usage.details.cache_read_tokens": 2048,
+      "pydantic_ai.all_messages": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "text",
+              "content": "How do I run Ollama locally?"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text",
+              "content": "Let me search for information about running Ollama locally."
+            },
+            {
+              "type": "tool_call",
+              "id": "call_00_f0N6KzJQ9hg2IaQx2jL34847",
+              "name": "search",
+              "arguments": "{\"query\": \"run Ollama locally\"}"
+            }
+          ],
+          "finish_reason": "tool_call"
+        },
+        {
+          "role": "user",
+          "parts": [
+            {
+              "type": "tool_call_response",
+              "id": "call_00_f0N6KzJQ9hg2IaQx2jL34847",
+              "name": "search",
+              "result": [
+                {
+                  "id": "1d0b969028",
+                  "course": "llm-zoomcamp",
+                  "section": "Module 1: RAG",
+                  "question": "Ollama: How to install Ollama?",
+                  "answer": "First, install Ollama by visiting [https://ollama.com/download](https://ollama.com/download) and choosing your operating system:\n\n- **macOS**: Download the `.pkg` and install it.\n- **Windows**: Download the `.msi` and install it.\n- **Linux**: Run the following command in the terminal:\n\n  ```bash\n  curl -fsSL https://ollama.com/install.sh | sh\n  ```\n\nOnce installed, open a terminal and type:\n\n```bash\nollama run llama3\n```\n\nThis command will:\n\n- Download the LLaMA 3 model (~4GB).\n- Start the model locally.\n- Open a chat-like interface where you can type questions.\n\nTo test the Ollama local server, run the following command:\n\n```bash\ncurl http://localhost:11434\n```\n\nYou should receive a response similar to:\n\n```json\n{\"models\": [...]}  \n```\n\nThen, install the Python client with:\n\n```bash\npip install ollama\n```\n\nHere is a minimal Python example:\n\n```python\nimport ollama\n\nresponse = ollama.chat(\n    model='llama3',\n    messages=[{\"role\": \"user\", \"content\": your_prompt}]\n)\n\nprint(response['message']['content'])\n```"
+                },
+                {
+                  "id": "aa310de435",
+                  "course": "llm-zoomcamp",
+                  "section": "Module 1: RAG",
+                  "question": "Can I run the course locally instead of Codespaces?",
+                  "answer": "Yes. Codespaces is just the easiest way for everyone to start with the same environment.\n\nYou can run the course locally if you are comfortable setting up Python, `uv`, Jupyter, Docker, and any other tools needed for the module.\n\nIf you run locally, make sure you document your setup and keep your environment reproducible."
+                },
+                {
+                  "id": "c6fc2d4d11",
+                  "course": "llm-zoomcamp",
+                  "section": "Module 1: RAG",
+                  "question": "Connection refused error when prompting Ollama RAG",
+                  "answer": "If you encounter this error while doing the homework, you can resolve it by restarting the Ollama server using the following command:\n\n```bash\n!nohup ollama serve > nohup.out 2>&1 &\n```\n\nMake sure to rerun the cell containing `ollama serve` if you stop and restart the notebook cell."
+                },
+                {
+                  "id": "f442efe5b4",
+                  "course": "llm-zoomcamp",
+                  "section": "Module 3: Orchestration",
+                  "question": "Which AI providers does Kestra support besides Gemini? Can I use Groq, Ollama, or a local model?",
+                  "answer": "Kestra's AI plugin is provider-agnostic: it supports OpenAI, Gemini, Anthropic, xAI, Grok, and any OpenAI-compatible provider, including local models served through Ollama or LM Studio. You swap the provider block in a flow without changing anything else. See the [full list of supported providers](https://kestra.io/plugins/plugin-ai/provider).\n\nThe course uses Gemini because it has a generous free tier, but you are free to use any provider. The [awesome-llms list](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/awesome-llms.md) in the course repo tracks free and free-tier options; Groq is a popular choice because it is OpenAI-compatible and works with both the chat completions and responses APIs.\n\nThere are two ways to use AI in Kestra:\n\n- The **AI plugin** (`io.kestra.plugin.ai`) is the generic one. It is the most flexible for switching providers, though new vendor-specific API features take a bit longer to land here.\n- The **provider-specific plugins** (e.g. `plugin-gemini`, `plugin-openai`) expose features unique to that vendor, such as Gemini video generation, before they reach the generic AI plugin.\n\nFor OpenAI-compatible providers that don't have their own plugin (DeepSeek, Groq, xAI), point the OpenAI plugin at the provider's base URL instead of the default endpoint."
+                },
+                {
+                  "id": "193612db63",
+                  "course": "llm-zoomcamp",
+                  "section": "Module 3: Orchestration",
+                  "question": "Why do we need orchestration / Kestra \u2014 can't I just run the code in a notebook?",
+                  "answer": "Notebooks are great for learning and experimenting, but real AI workflows need more than a script that runs once: scheduling, retries, monitoring, secret management, and reliably chaining tasks together. That's what an orchestrator like Kestra provides.\n\nIn this module Kestra is also the vehicle for the AI techniques the course is teaching: AI Copilot to generate flows from natural language, RAG to ground responses in real data, and AI agents that decide which tools to call. The goal is to see how AI fits into production-style workflows, not just notebook cells.\n\nKestra's AI plugins also work with any major provider (OpenAI, Gemini, Anthropic, and more), so you can swap providers in a flow without changing anything else. See the [module intro](https://github.com/DataTalksClub/llm-zoomcamp/blob/main/03-orchestration/lessons/01-intro.md) for the full motivation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "parts": [
+            {
+              "type": "text",
+              "content": "Here's how you can run Ollama locally, based on the course FAQ:\n\n## Installing Ollama\n\n1. **Download Ollama** from [https://ollama.com/download](https://ollama.com/download) for your operating system:\n   - **macOS**: Download the `.pkg` and install it.\n   - **Windows**: Download the `.msi` and install it.\n   - **Linux**: Run this command in the terminal:\n     ```bash\n     curl -fsSL https://ollama.com/install.sh | sh\n     ```\n\n2. **Run a model** \u2014 open a terminal and type:\n   ```bash\n   ollama run llama3\n   ```\n   This will download the LLaMA 3 model (~4GB) and start it locally, giving you a chat-like interface.\n\n3. **Test the local server** \u2014 verify it's running:\n   ```bash\n   curl http://localhost:11434\n   ```\n   You should get a JSON response like `{\"models\": [...]}`.\n\n4. **Install the Python client**:\n   ```bash\n   pip install ollama\n   ```\n\n5. **Minimal Python example**:\n   ```python\n   import ollama\n\n   response = ollama.chat(\n       model='llama3',\n       messages=[{\"role\": \"user\", \"content\": your_prompt}]\n   )\n\n   print(response['message']['content'])\n   ```\n\n## Troubleshooting\n\nIf you get a \"Connection refused\" error when using Ollama with a notebook, restart the Ollama server:\n\n```bash\n!nohup ollama serve > nohup.out 2>&1 &\n```\n\nMake sure to rerun the `ollama serve` cell if you stop and restart your notebook.\n\nIs there anything else you'd like to know about running Ollama or the course content?"
+            }
+          ],
+          "finish_reason": "stop"
+        }
+      ],
+      "gen_ai.system_instructions": [
+        {
+          "type": "text",
+          "content": "You're a course teaching assistant.\nYou're given a question from a course student and your task is to answer it.\n\nIf you want to look up information, use the search function. \nUse as many keywords from the user question as possible when making first requests.\n\nMake multiple searches. First perform search, analyze the results \nand then perform more searches. \n\nThe question has to be about the course or its logistics, offtopic questions \nshouldn't be answered. If the search returns nothing, it's likely an off-topic question.\nIf you can't answer the question using FAQ, don't do it yourself. Only use the \nfacts from the FAQ database.\n\nAt the end, ask if there are other areas that the user wants to explore."
+        }
+      ],
+      "logfire.json_schema": {
+        "type": "object",
+        "properties": {
+          "pydantic_ai.all_messages": {
+            "type": "array"
+          },
+          "gen_ai.system_instructions": {
+            "type": "array"
+          },
+          "final_result": {
+            "type": "object"
+          }
+        }
+      },
+      "logfire.metrics": {
+        "gen_ai.client.token.usage": {
+          "details": [
+            {
+              "attributes": {
+                "gen_ai.operation.name": "chat",
+                "gen_ai.provider.name": "openai",
+                "gen_ai.request.model": "deepseek-chat",
+                "gen_ai.response.model": "deepseek-v4-flash",
+                "gen_ai.system": "openai",
+                "gen_ai.token.type": "input"
+              },
+              "total": 2150
+            },
+            {
+              "attributes": {
+                "gen_ai.operation.name": "chat",
+                "gen_ai.provider.name": "openai",
+                "gen_ai.request.model": "deepseek-chat",
+                "gen_ai.response.model": "deepseek-v4-flash",
+                "gen_ai.system": "openai",
+                "gen_ai.token.type": "output"
+              },
+              "total": 437
+            }
+          ],
+          "total": 2587
+        },
+        "operation.cost": {
+          "details": [
+            {
+              "attributes": {
+                "gen_ai.operation.name": "chat",
+                "gen_ai.provider.name": "openai",
+                "gen_ai.request.model": "deepseek-chat",
+                "gen_ai.response.model": "deepseek-v4-flash",
+                "gen_ai.system": "openai"
+              },
+              "total": 0.0001423744
+            }
+          ],
+          "total": 0.0001423744
+        }
+      }
+    },
+    "gen_ai.usage.input_tokens": null,
+    "gen_ai.usage.output_tokens": null,
+    "message": "faq_agent run"
+  }
+]

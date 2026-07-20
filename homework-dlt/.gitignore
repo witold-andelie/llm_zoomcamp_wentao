@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.dlt/secrets.toml
+*.duckdb
+*.duckdb.wal
+.python-version

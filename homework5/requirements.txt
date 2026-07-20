@@ -1,0 +1,7 @@
+gitsource
+minsearch
+openai
+python-dotenv
+opentelemetry-api
+opentelemetry-sdk
+pandas

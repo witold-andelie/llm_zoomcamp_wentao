@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.python-version
+.DS_Store
+*.egg-info/
+dist/
+build/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+llm-zoomcamp-hw5/.venv/
+llm-zoomcamp-hw5/.env
